@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safe Point - Sportello di Ascolto H24</title>
+    <style>
+        :root {
+            --primary: #6a1b9a; /* Viola, colore simbolo contro la violenza */
+            --secondary: #4a148c;
+            --accent: #e1bee7;
+            --text: #333;
+            --light: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            background-color: var(--light);
+            color: var(--text);
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .hero {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: #4caf50;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .chat-container {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            height: 400px;
+        }
+
+        .chat-header {
+            background: var(--secondary);
+            color: white;
+            padding: 1rem;
+            font-weight: bold;
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            background: #f9f9f9;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            max-width: 80%;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .operator {
+            background: var(--accent);
+            align-self: flex-start;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        input[type="text"] {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            outline: none;
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            margin-left: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: var(--secondary);
+        }
+
+        .info-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 5px solid var(--primary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.8rem;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>SAFE POINT</h1>
+    <p>Associazione contro la violenza e lo stalking</p>
+</header>
+
+<div class="container">
+    <div class="hero">
+        <div class="status-badge">● OPERATORI ONLINE H24</div>
+        <h2>Hai bisogno di parlare con qualcuno?</h2>
+        <p>Offriamo un "primo soccorso" emotivo digitale, discreto e immediato. Non sei sol@.</p>
+    </div>
+
+    <!-- Interfaccia Chat Simulata -->
+    <div class="chat-container">
+        <div class="chat-header">Chat di Supporto Immediato</div>
+        <div class="chat-messages" id="chatBox">
+            <div class="message operator">
+                <strong>Operatore:</strong> Benvenuto su Safe Point. Siamo qui per ascoltarti in modo anonimo e senza giudizio. Come possiamo aiutarti oggi?
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" placeholder="Scrivi qui il tuo messaggio..." id="userInput">
+            <button onclick="sendMessage()">Invia</button>
+        </div>
+    </div>
+
+    <div class="info-section">
+        <div class="card">
+            <h3>Chi Siamo</h3>
+            <p>Una mini-impresa nata dall'ITET Leonardo da Vinci di Milazzo per combattere la piaga sociale dello stalking tra i giovani.</p>
+        </div>
+        <div class="card">
+            <h3>Il Nostro Metodo</h3>
+            <p>Utilizziamo il <em>Cooperative Learning</em> per offrire percorsi guidati e supporto professionale continuo.</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    Progetto Safe Point 2025/26 - ITET Leonardo da Vinci, Milazzo. <br>
+    Servizio gratuito e confidenziale.
+</footer>
+
+<script>
+    function sendMessage() {
+        const input = document.getElementById('userInput');
+        const chatBox = document.getElementById('chatBox');
+        
+        if (input.value.trim() !== "") {
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message';
+            userMsg.style.alignSelf = 'flex-end';
+            userMsg.style.background = '#eee';
+            userMsg.innerHTML = `<strong>Tu:</strong> ${input.value}`;
+            chatBox.appendChild(userMsg);
+            
+            input.value = "";
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+    }
+</script>
+
+</body>
+</html>
